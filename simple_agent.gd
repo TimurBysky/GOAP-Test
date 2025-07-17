@@ -13,7 +13,6 @@ var box: Node3D
 var isBoxDelivered = false
 
 
-
 func _ready() -> void:
 	navigation_agent.velocity_computed.connect(_on_velocity_computed)
 	area3D.body_entered.connect(taked_something)
@@ -23,10 +22,6 @@ func _ready() -> void:
 	agent.init(self, [
 		DeliverBoxGoal.new()
 	])
-	
-	var _goals = agent._goals
-	for goals in _goals:
-		print("Goal is: ", goals.get_clazz())
 		
 	add_child(agent)
 
@@ -39,17 +34,20 @@ func taked_something(body: Node3D):
 		isBoxDelivered = true
 		if has_box:
 			has_box = false
+		box.remove_from_group("boxes")
 		box.queue_free()
-		WorldState.set_state("has_box", false)
-		WorldState.set_state("box_deliverd", true)
+		
+
 
 
 
 #Логика движения
 func set_movement_target(movement_target: Vector3):
 	navigation_agent.set_target_position(movement_target)
+	
 
 func _physics_process(delta: float):
+
 	
 	if has_box:
 		box.position = self.position + Vector3(0,1.2,0)

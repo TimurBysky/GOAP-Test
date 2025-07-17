@@ -59,7 +59,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.4818, 0.469727, 10.5162)
 size = Vector3(1, 1.93945, 5.89047)
 
 [node name="DeliveryPoint" parent="." groups=["deliveryPoint"] instance=ExtResource("5_vf5bc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.19877, 0.614422, 5.59874)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.53536, 0.614422, 5.59874)
 
 [node name="SimpleAgent" parent="." instance=ExtResource("1_p0ybc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0289507, -0.133732, 0.771394)

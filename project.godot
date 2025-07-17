@@ -19,3 +19,12 @@ config/icon="res://icon.svg"
 
 WorldState="*res://goap/world/world_state.gd"
 Goap="*res://goap/goap.gd"
+
+[display]
+
+window/size/always_on_top=true
+window/size/no_focus=true
+
+[editor]
+
+movie_writer/movie_file="C:/Program Files/Steam/MyProjects/test.avi"
