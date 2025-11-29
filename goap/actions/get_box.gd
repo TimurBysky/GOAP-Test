@@ -12,7 +12,7 @@ func get_preconditions()->Dictionary:
 	
 func get_effects()->Dictionary:
 	return {
-		"have_box" : true
+		"box_deliverd" : true
 	}
 
 func get_cost(blackboard)->int:

@@ -27,6 +27,7 @@ func _ready() -> void:
 	area3D.body_entered.connect(taked_something)
 	animation.play("Idle")
 	get_all_boxes()
+	is_all_boxes_collected()
 	
 	var agent = GoapAgent.new()
 	agent.init(self, [
@@ -39,7 +40,16 @@ func _ready() -> void:
 func get_all_boxes():
 	for _box in self.get_tree().get_nodes_in_group("boxes"):
 		boxes[str(_box)] = false
-		print(boxes[str(_box)])
+		#print(boxes[str(_box)])
+
+func is_all_boxes_collected():
+	if boxes.is_empty():
+		print("Словарь boxes пустой!")
+		return false
+	var keys = boxes.keys()
+	var last_key = keys[keys.size() - 1]
+	#print(boxes[last_key])
+	return boxes[last_key]
 
 #Логика столкновений
 func taked_something(body: Node3D):
@@ -47,6 +57,7 @@ func taked_something(body: Node3D):
 		has_box = true
 		box = body
 		boxes[str(body)] = true
+		is_all_boxes_collected()
 		#WorldState.set_state("has_box", true)
 	if body.is_in_group("deliveryPoint"):
 		isBoxDelivered = true
