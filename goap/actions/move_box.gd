@@ -2,7 +2,9 @@ extends GOAPActions
 
 class_name MoveBoxAction
 
+
 func get_clazz(): return "MoveBoxAction"
+
 
 func get_preconditions()->Dictionary:
 	return {

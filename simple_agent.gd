@@ -11,12 +11,22 @@ class_name CharacterBot
 var has_box = false
 var box: Node3D
 var isBoxDelivered = false
+var boxes = {}
 
+#TODO
+#Возможно необходимо добавить метод 
+#поиска коробок во внутрь самого игрока
+#дабы тот возвращал true для action под названием
+#collect_boxes (объеденение get_box и move_box)
+#таким образом он должен начать собирать все коробки.
+#Вопрос только будет ли он правильно переключатсья между своими целями
+#и будет ли вообще.
 
 func _ready() -> void:
 	navigation_agent.velocity_computed.connect(_on_velocity_computed)
 	area3D.body_entered.connect(taked_something)
 	animation.play("Idle")
+	get_all_boxes()
 	
 	var agent = GoapAgent.new()
 	agent.init(self, [
@@ -24,12 +34,20 @@ func _ready() -> void:
 	])
 		
 	add_child(agent)
+	
+#Статус всех ящиков (Подобран/Не подобран)
+func get_all_boxes():
+	for _box in self.get_tree().get_nodes_in_group("boxes"):
+		boxes[str(_box)] = false
+		print(boxes[str(_box)])
 
+#Логика столкновений
 func taked_something(body: Node3D):
 	if body.is_in_group("boxes"):
 		has_box = true
 		box = body
-		WorldState.set_state("has_box", true)
+		boxes[str(body)] = true
+		#WorldState.set_state("has_box", true)
 	if body.is_in_group("deliveryPoint"):
 		isBoxDelivered = true
 		if has_box:
@@ -38,16 +56,12 @@ func taked_something(body: Node3D):
 		box.queue_free()
 		
 
-
-
-
 #Логика движения
 func set_movement_target(movement_target: Vector3):
 	navigation_agent.set_target_position(movement_target)
 	
 
 func _physics_process(delta: float):
-
 	
 	if has_box:
 		box.position = self.position + Vector3(0,1.2,0)
